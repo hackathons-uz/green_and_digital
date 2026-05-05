@@ -29,6 +29,17 @@ from services.weather import fetch_forecast
 
 load_dotenv()
 
+LOCAL_FRONTEND_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
+]
+PRODUCTION_FRONTEND_ORIGINS = [
+    "https://green-and-digital-six.vercel.app",
+]
+VERCEL_PREVIEW_ORIGIN_REGEX = r"^https://green-and-digital(?:-[a-z0-9-]+)?\.vercel\.app$"
+
 app = FastAPI(
     title="SuvPilot AI API",
     description="AI-копилот умного орошения для вододефицитных регионов.",
@@ -37,12 +48,8 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:5174",
-        "http://127.0.0.1:5174",
-    ],
+    allow_origins=LOCAL_FRONTEND_ORIGINS + PRODUCTION_FRONTEND_ORIGINS,
+    allow_origin_regex=VERCEL_PREVIEW_ORIGIN_REGEX,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
